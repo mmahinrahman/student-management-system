@@ -46,7 +46,9 @@ void displayStudents() {
     
     int status = fscanf(fptr, "%d %99s %f", &s.roll, s.name, &s.marks);
     while (status != EOF) {
-        printf("Roll No: %d | Name: %s | Marks: %.2f\n", s.roll, s.name, s.marks);
+        if (status == 3) {
+            printf("Roll No: %d | Name: %s | Marks: %.2f\n", s.roll, s.name, s.marks);
+        }
         status = fscanf(fptr, "%d %99s %f", &s.roll, s.name, &s.marks);
     }
 
@@ -92,16 +94,39 @@ int main(){
 
     do
     {
-        printf("----Student Management System---- \n");
+        printf("\n----Student Management System----\n");
         printf("1. Add New Student \n");
         printf("2. Display All Student \n");
         printf("3. Search by Roll\n");
         printf("4. Exit\n");
         printf("Enter your choice - ");
 
-        scanf("%d ", &choice);
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input! Please enter a number.\n");
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) {}
+            choice = 0;
+            continue;
+        }
 
-        
+        switch (choice) {
+            case 1:
+                addStudent();
+                break;
+            case 2:
+                displayStudents();
+                break;
+            case 3:
+                searchStudent();
+                break;
+            case 4:
+                printf("Exiting program....:(\n");
+                break;
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+
+
     } while (choice != 4);
     
 
