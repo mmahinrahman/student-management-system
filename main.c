@@ -54,8 +54,38 @@ void displayStudents() {
 }
 
 
+//searchStudent Function
+void searchStudent() {
+    FILE *fptr = fopen("students.txt", "r");
+    if (fptr == NULL) {
+        printf("No records found or file cannot be opened.\n");
+        return;
+    }
 
+    int targetRoll, found = 0;
+    Student s;
 
+    printf("Enter Roll No to search: ");
+    scanf("%d", &targetRoll);
+
+    int status = fscanf(fptr, "%d %99s %f", &s.roll, s.name, &s.marks);
+    while (status != EOF) {
+        if (status == 3 && s.roll == targetRoll) {
+            printf("Found -> Roll No: %d | Name: %s | Marks: %.2f\n", s.roll, s.name, s.marks);
+            found = 1;
+            break;
+        }
+        status = fscanf(fptr, "%d %99s %f", &s.roll, s.name, &s.marks);
+    }
+
+    if (!found) {
+        printf("Student with Roll No %d not found.\n", targetRoll);
+    }
+
+    fclose(fptr);
+}
+
+// main function
 int main(){
    int choice;
 
