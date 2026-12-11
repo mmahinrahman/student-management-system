@@ -2,12 +2,14 @@
 # include <stdlib.h>
 # include <string.h>
 
+//Structure for Student variable
 typedef struct Student{
     int roll;
     char name[100];
     float marks;
 }Student;
 
+//addStudent Fuction
 void addStudent(){
     FILE *fptr;
     fptr = fopen("students.txt", "a");
@@ -30,6 +32,29 @@ void addStudent(){
     fclose(fptr);
     printf("Student record added successfully! \n");
 }
+
+//displayStudent Function
+void displayStudents() {
+    FILE *fptr = fopen("students.txt", "r");
+    if (fptr == NULL) {
+        printf("No records found or file cannot be opened.\n");
+        return;
+    }
+
+    Student s;
+    printf("\n--- Student Records ---\n");
+    
+    int status = fscanf(fptr, "%d %99s %f", &s.roll, s.name, &s.marks);
+    while (status != EOF) {
+        printf("Roll No: %d | Name: %s | Marks: %.2f\n", s.roll, s.name, s.marks);
+        status = fscanf(fptr, "%d %99s %f", &s.roll, s.name, &s.marks);
+    }
+
+    fclose(fptr);
+}
+
+
+
 
 int main(){
    int choice;
